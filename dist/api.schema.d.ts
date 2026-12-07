@@ -5,14 +5,6 @@ export declare const AddTokenBodySchema: z.ZodObject<{
     token: z.ZodString;
 }, z.core.$strip>;
 export type AddTokenBody = z.infer<typeof AddTokenBodySchema>;
-/** @deprecated Use AddTokenBodySchema. */
-export declare const AddTokenRequestSchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"AddTokenRequest">;
-    ref_id: z.ZodString;
-    token: z.ZodString;
-}, z.core.$strip>;
-/** @deprecated Use AddTokenBody. */
-export type AddTokenRequest = AddTokenBody;
 export declare const AddTokenResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"AddTokenResponse">;
 }, z.core.$strip>;
@@ -23,14 +15,6 @@ export declare const RevokeTokenBodySchema: z.ZodObject<{
     token: z.ZodString;
 }, z.core.$strip>;
 export type RevokeTokenBody = z.infer<typeof RevokeTokenBodySchema>;
-/** @deprecated Use RevokeTokenBodySchema. */
-export declare const RevokeTokenRequestSchema: z.ZodObject<{
-    '@type': z.ZodLiteral<"RevokeTokenRequest">;
-    ref_id: z.ZodString;
-    token: z.ZodString;
-}, z.core.$strip>;
-/** @deprecated Use RevokeTokenBody. */
-export type RevokeTokenRequest = RevokeTokenBody;
 export declare const RevokeTokenResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"RevokeTokenResponse">;
 }, z.core.$strip>;

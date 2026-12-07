@@ -1,4 +1,7 @@
 # Changelog
+## v4.0.7
+- Remove deprecated schemas.
+
 ## v3.0.6
 - Add `@type` fields to all schemas to enable discovery.
 

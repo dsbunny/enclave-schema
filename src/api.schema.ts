@@ -1,5 +1,12 @@
 // vim: tabstop=8 softtabstop=0 noexpandtab shiftwidth=8 nosmarttab
+//
 // `@type` field is optional for requests with no other required fields.
+//
+// Query and path parameters together with schema fields all follow snake_case
+// convention for consistency with the API design.
+//
+// Schema and type names follow PascalCase convention for consistency with the
+// API design.
 
 import * as z from "zod";
 import { dsbunnyRegistry } from '@dsbunny/zod-registry';
@@ -18,10 +25,6 @@ export const AddTokenBodySchema = z.object({
 	description: 'The schema for adding a token',
 });
 export type AddTokenBody = z.infer<typeof AddTokenBodySchema>;
-/** @deprecated Use AddTokenBodySchema. */
-export const AddTokenRequestSchema = AddTokenBodySchema;
-/** @deprecated Use AddTokenBody. */
-export type AddTokenRequest = AddTokenBody;
 
 export const AddTokenResponseSchema = z.object({
 	'@type': z.literal('AddTokenResponse')
@@ -46,10 +49,6 @@ export const RevokeTokenBodySchema = z.object({
 	description: 'The schema for revoking a token',
 });
 export type RevokeTokenBody = z.infer<typeof RevokeTokenBodySchema>;
-/** @deprecated Use RevokeTokenBodySchema. */
-export const RevokeTokenRequestSchema = RevokeTokenBodySchema;
-/** @deprecated Use RevokeTokenBody. */
-export type RevokeTokenRequest = RevokeTokenBody;
 
 export const RevokeTokenResponseSchema = z.object({
 	'@type': z.literal('RevokeTokenResponse')
@@ -81,7 +80,10 @@ export const EnclaveResponseSchema = z.union([
 });
 export type EnclaveResponse = z.infer<typeof EnclaveResponseSchema>;
 
-export const EnclavePingResponseSchema = z.object({ ping: z.literal('pong'), timestamp: z.iso.datetime() }).register(dsbunnyRegistry, {
+export const EnclavePingResponseSchema = z.object({
+	ping: z.literal('pong'),
+	timestamp: z.iso.datetime(),
+}).register(dsbunnyRegistry, {
 	id: 'EnclavePingResponseSchema',
 	description: 'Enclave ping response schema',
 });
