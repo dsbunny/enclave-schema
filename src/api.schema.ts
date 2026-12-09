@@ -16,6 +16,8 @@ import { ErrorResponseSchema } from "@dsbunny/error-schema";
 export const AddTokenBodySchema = z.object({
 	'@type': z.literal('AddTokenRequest')
 		.describe('Type of the add token request'),
+	client_request_token: z.string().max(64).optional()
+		.describe('Client request token for short-term idempotency.'),
 	ref_id: z.string()
 		.describe('A reference ID for the token, used for tracking purposes.'),
 	token: z.string()

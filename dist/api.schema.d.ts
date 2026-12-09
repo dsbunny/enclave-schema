@@ -1,6 +1,7 @@
 import * as z from "zod";
 export declare const AddTokenBodySchema: z.ZodObject<{
     '@type': z.ZodLiteral<"AddTokenRequest">;
+    client_request_token: z.ZodOptional<z.ZodString>;
     ref_id: z.ZodString;
     token: z.ZodString;
 }, z.core.$strip>;
@@ -21,6 +22,7 @@ export declare const RevokeTokenResponseSchema: z.ZodObject<{
 export type RevokeTokenResponse = z.infer<typeof RevokeTokenResponseSchema>;
 export declare const EnclaveRequestSchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"AddTokenRequest">;
+    client_request_token: z.ZodOptional<z.ZodString>;
     ref_id: z.ZodString;
     token: z.ZodString;
 }, z.core.$strip>, z.ZodObject<{

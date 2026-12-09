@@ -1,5 +1,6 @@
 # Changelog
 ## v4.0.7
+- Add optional `client_request_token` to the request for adding tokens.
 - Remove deprecated schemas.
 
 ## v3.0.6
