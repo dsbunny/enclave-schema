@@ -63,14 +63,14 @@ export type RevokeTokenResponse = z.infer<typeof RevokeTokenResponseSchema>;
 // #endregion
 
 // #region API
-export const EnclaveRequestSchema = z.union([
+export const EnclaveBodySchema = z.union([
 	AddTokenBodySchema,
 	RevokeTokenBodySchema,
 ]).register(dsbunnyRegistry, {
-	id: 'EnclaveRequestSchema',
+	id: 'EnclaveBodySchema',
 	description: 'Enclave request schema',
 });
-export type EnclaveRequest = z.infer<typeof EnclaveRequestSchema>;
+export type EnclaveBody = z.infer<typeof EnclaveBodySchema>;
 
 export const EnclaveResponseSchema = z.union([
 	AddTokenResponseSchema,

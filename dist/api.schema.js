@@ -53,11 +53,11 @@ export const RevokeTokenResponseSchema = z.object({
 });
 // #endregion
 // #region API
-export const EnclaveRequestSchema = z.union([
+export const EnclaveBodySchema = z.union([
     AddTokenBodySchema,
     RevokeTokenBodySchema,
 ]).register(dsbunnyRegistry, {
-    id: 'EnclaveRequestSchema',
+    id: 'EnclaveBodySchema',
     description: 'Enclave request schema',
 });
 export const EnclaveResponseSchema = z.union([

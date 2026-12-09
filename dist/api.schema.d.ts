@@ -20,7 +20,7 @@ export declare const RevokeTokenResponseSchema: z.ZodObject<{
     '@type': z.ZodLiteral<"RevokeTokenResponse">;
 }, z.core.$strip>;
 export type RevokeTokenResponse = z.infer<typeof RevokeTokenResponseSchema>;
-export declare const EnclaveRequestSchema: z.ZodUnion<readonly [z.ZodObject<{
+export declare const EnclaveBodySchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"AddTokenRequest">;
     client_request_token: z.ZodOptional<z.ZodString>;
     ref_id: z.ZodString;
@@ -30,7 +30,7 @@ export declare const EnclaveRequestSchema: z.ZodUnion<readonly [z.ZodObject<{
     ref_id: z.ZodString;
     token: z.ZodString;
 }, z.core.$strip>]>;
-export type EnclaveRequest = z.infer<typeof EnclaveRequestSchema>;
+export type EnclaveBody = z.infer<typeof EnclaveBodySchema>;
 export declare const EnclaveResponseSchema: z.ZodUnion<readonly [z.ZodObject<{
     '@type': z.ZodLiteral<"AddTokenResponse">;
 }, z.core.$strip>, z.ZodObject<{
